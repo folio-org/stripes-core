@@ -43,6 +43,11 @@
   min-width: 0;
 }
 
+.mainNavButtons {
+  display: flex;
+  gap: var(--gutter-static-one-third);
+}
+
 @media (--medium-down) {
   .navRoot {
     min-height: var(--main-nav-min-height-mobile);
