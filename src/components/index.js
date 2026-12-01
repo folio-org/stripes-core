@@ -30,6 +30,7 @@ export { default as Front } from './Front';
 export { default as Settings } from './Settings/Settings';
 export { default as ForgotPassword } from './ForgotPassword';
 export { default as ForgotUserName } from './ForgotUserName';
+export { default as LogoutRequired } from './LogoutRequired';
 export { default as CheckEmailStatusPage } from './CheckEmailStatusPage';
 export { default as NoPermissionScreen } from './NoPermissionScreen';
 export { default as SessionEventContainer } from './SessionEventContainer';
