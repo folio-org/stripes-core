@@ -283,6 +283,7 @@ class Root extends Component {
       },
       connect(X) { return X; },
       stripesHub,
+      customLinks: [],
     });
 
     return (

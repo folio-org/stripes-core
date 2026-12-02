@@ -18,6 +18,12 @@ const AppRoutes = ({ modules, stripes }) => {
   // cache app modules
   const cachedModules = useMemo(() => {
     return modules.app.map(module => {
+      module.customMenus?.forEach(i => {
+        if (!stripes.customLinks.some(link => link.id === i.id && link.module === module.module)) {
+          stripes.customLinks.push({ module: module.module, id: i.id });
+        }
+      });
+
       const name = module.module.replace(packageName.PACKAGE_SCOPE_REGEX, '');
       const displayName = module.displayName;
       const perm = `module.${name}.enabled`;
@@ -29,7 +35,7 @@ const AppRoutes = ({ modules, stripes }) => {
       try {
         ModuleComponent = connect(module.getModule());
       } catch (error) {
-        console.error(error); // eslint-disable-line
+        console.error(error); // eslint-disable-line no-console
         throw new Error(error);
       }
 
@@ -44,7 +50,7 @@ const AppRoutes = ({ modules, stripes }) => {
         stripes,
         connect,
       };
-    }).filter(x => x);
+    }).filter(Boolean);
   }, [modules.app, stripes]);
 
   return cachedModules.map(({ ModuleComponent, connect, module, name, moduleStripes, stripes: propsStripes, displayName }) => (

@@ -12,16 +12,10 @@ import { tenantCustomMenuSectionConfig } from '../loginServices';
 
 const { SCOPE, KEY } = tenantCustomMenuSectionConfig;
 
-const menus = [
-  { module: "@folio/users", id: "details" },
-  { module: "@folio/users", id: "search" },
-  { module: "@folio/inventory", id: "instance-details" },
-  { module: "@folio/inventory", id: "search" },
-];
-
 export const useCustomMenus = () => {
+  const stripes = useStripes();
   const [currentModule] = useCurrentModule();
-  return menus.filter((i) => i.module === currentModule);
+  return stripes.customLinks.filter((i) => i.module === currentModule);
 };
 
 export const useCustomMenuData = () => {
@@ -38,17 +32,6 @@ export const useCustomMenuData = () => {
     isFetching,
   };
 };
-
-const __data = [
-  { module: '@folio/users', id: 'search', text: 'hola', link: 'https://duckduckgo.com/' },
-  { module: '@folio/users', id: 'details', text: 'static link', link: 'https://duckduckgo.com/?q=whist&atb=v526-1&ia=web' },
-  { module: '@folio/users', id: 'details', text: 'dynamic link', link: 'https://duckduckgo.com/?q={{user.barcode}}' },
-  { module: '@folio/users', id: 'details', text: 'dynamic {{user.personal.firstName}} {{user.personal.lastName}}', link: 'https://duckduckgo.com/?q={{user.id}}' },
-
-  //{ module: '@folio/inventory', id: 'search', text: 'static actions link', link: 'https://xkcd.com' },
-  //{ module: '@folio/inventory', id: 'instance-details', text: 'dynamic {{instance.id}}', link: 'https://duckduckgo.com/?q={{instance.id}}' },
-];
-
 
 const CustomMenuSection = (props) => {
   const stripes = useStripes();
