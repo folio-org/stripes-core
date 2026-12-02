@@ -38,7 +38,7 @@ export {
   LastVisitedContext,
   withLastVisited,
 } from './src/components';
-export { default as CustomMenuSection } from './src/components/CustomMenuSection';
+export { default as CustomMenuSection, useCustomMenus } from './src/components/CustomMenuSection';
 
 /* Queries */
 export { useChunkedCQLFetch, useChunkedIdTransformFetch } from './src/queries';
