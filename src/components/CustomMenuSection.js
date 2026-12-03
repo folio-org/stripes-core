@@ -46,8 +46,19 @@ const CustomMenuSection = (props) => {
   const handlers = data.filter(i => i.module === namespace && i.id === props.id);
   if (handlers.length) {
     return handlers.map(handler => {
-      const text = template(handler.text)({ ...props, stripes });
-      const link = template(handler.link)({ ...props, stripes });
+      let text = handler.text;
+      try {
+        text = template(handler.text)({ ...props, stripes });
+      } catch (e) {
+        console.error('custom link substitution failed in text!', e); // eslint-ignore-line no-console
+      }
+
+      let link = handler.link;
+      try {
+        link = template(handler.link)({ ...props, stripes });
+      } catch (e) {
+        console.error('custom link substitution failed in link!', e); // eslint-ignore-line no-console
+      }
 
       return <Button
         buttonStyle="dropdownItem"

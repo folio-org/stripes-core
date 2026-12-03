@@ -82,6 +82,16 @@
           "mod-settings.entries.collection.get",
           "locale.item.get"
         ]
+      },
+      {
+        "permissionName": "stripes-core.settings.write",
+        "displayName": "UI: write global tenant and user settings",
+        "visible": false,
+        "subPermissions": [
+          "mod-settings.global.read.stripes-core.prefs.manage",
+          "mod-settings.global.write.stripes-core.prefs.manage",
+          "mod-settings.entries.collection.get"
+        ]
       }
     ]
   },
