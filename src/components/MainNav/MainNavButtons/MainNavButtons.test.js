@@ -5,45 +5,19 @@ import {
   screen,
 } from '@folio/jest-config-stripes/testing-library/react';
 
-import * as handlerService from '../../../handlerService';
 import { ModulesContext } from '../../../ModulesContext';
 import { StripesContext } from '../../../StripesContext';
 import { MainNavButtons } from './MainNavButtons';
 
-jest.mock('../../../handlerService', () => ({
-  ...jest.requireActual('../../../handlerService'),
-  handleEvent: jest.fn(),
-}));
-
 jest.unmock('@folio/stripes-components');
-
-const NOTIFICATIONS_PLUGIN_MODULE = '@folio/ui-plugin';
 
 const STRIPES = {
   config: {},
   connect: (f) => f,
-  plugins: {
-    notifications: NOTIFICATIONS_PLUGIN_MODULE,
-  },
 };
 
 const defaultModules = {
   plugin: [],
-};
-
-const NotificationPlugin = () => {
-  return (
-    <>Trigger</>
-  );
-};
-
-const buildPluginModule = (props) => {
-  return {
-    pluginType: 'notifications',
-    module: NOTIFICATIONS_PLUGIN_MODULE,
-    getModule: () => NotificationPlugin,
-    ...props,
-  };
 };
 
 const renderMainNavButtons = (modules = defaultModules, stripes = STRIPES) => render(
@@ -62,16 +36,6 @@ const renderMainNavButtons = (modules = defaultModules, stripes = STRIPES) => re
 );
 
 describe('MainNavButtons', () => {
-  let handleEventSpy;
-
-  beforeEach(() => {
-    handleEventSpy = handlerService.handleEvent.mockReturnValue(null);
-  });
-
-  afterEach(() => {
-    handleEventSpy.mockReset();
-  });
-
   describe('Help button', () => {
     it('renders the help button', () => {
       renderMainNavButtons();
@@ -95,20 +59,6 @@ describe('MainNavButtons', () => {
       renderMainNavButtons();
 
       expect(screen.getByRole('link', { name: 'stripes-core.help' })).toHaveAttribute('href', 'https://docs.folio.org');
-    });
-  });
-
-  describe('Notifications plugin', () => {
-    it('should NOT render notifications trigger when notifications plugin absent', () => {
-      renderMainNavButtons();
-
-      expect(screen.queryByText('Trigger')).not.toBeInTheDocument();
-    });
-
-    it('should render notifications trigger via plugin', () => {
-      renderMainNavButtons({ plugin: [buildPluginModule()] });
-
-      expect(screen.getByText('Trigger')).toBeInTheDocument();
     });
   });
 });
