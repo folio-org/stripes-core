@@ -18,12 +18,6 @@ const AppRoutes = ({ modules, stripes }) => {
   // cache app modules
   const cachedModules = useMemo(() => {
     return modules.app.map(module => {
-      module.customMenus?.forEach(i => {
-        if (!stripes.customLinks.some(link => link.id === i.id && link.module === module.module)) {
-          stripes.customLinks.push({ module: module.module, id: i.id });
-        }
-      });
-
       const name = module.module.replace(packageName.PACKAGE_SCOPE_REGEX, '');
       const displayName = module.displayName;
       const perm = `module.${name}.enabled`;
