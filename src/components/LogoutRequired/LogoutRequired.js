@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import { FormattedMessage } from 'react-intl';
 
-import { Headline } from '@folio/stripes-components';
+import { Headline, TextLink } from '@folio/stripes-components';
 
 import css from './LogoutRequired.css';
 
@@ -27,7 +27,12 @@ const LogoutRequired = ({ headingId, messageId }) => (
       className={css.title}
       data-test-logout-required
     >
-      <FormattedMessage id={messageId} />
+      <FormattedMessage
+        id={messageId}
+        values={{
+          logoutLink: (chunks) => <TextLink to="/logout">{chunks}</TextLink>,
+        }}
+      />
     </Headline>
   </div>
 );
