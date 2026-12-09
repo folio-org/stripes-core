@@ -35,6 +35,7 @@ import {
   CheckEmailStatusPage,
   ForgotPassword,
   ForgotUserName,
+  LogoutRequired,
   AppCtxMenuProvider,
   SessionEventContainer,
   AppOrderProvider,
@@ -141,6 +142,16 @@ const RootWithIntl = ({
                                         path="/oidc-landing"
                                         key="oidc-landing"
                                         component={<OIDCRedirect stripes={connectedStripes} />}
+                                      />
+                                      <TitledRoute
+                                        name="forgotPassword"
+                                        path="/forgot-password"
+                                        component={<LogoutRequired headingId="stripes-core.label.forgotPassword" messageId="stripes-core.logoutRequired.forgotPassword" />}
+                                      />
+                                      <TitledRoute
+                                        name="forgotUsername"
+                                        path="/forgot-username"
+                                        component={<LogoutRequired headingId="stripes-core.label.forgotUsername" messageId="stripes-core.logoutRequired.forgotUsername" />}
                                       />
                                       <TitledRoute
                                         name="settings"

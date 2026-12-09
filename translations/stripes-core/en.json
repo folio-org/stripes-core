@@ -46,6 +46,8 @@
   "label.createEntry": "Create {entry}",
   "label.missingRequiredField": "Please fill this in to continue",
   "label.okay": "Okay",
+  "logoutRequired.forgotPassword": "Please <logoutLink>log out</logoutLink> of your current FOLIO session to reset your password. Once logged out please try to reset your password with this link again.",
+  "logoutRequired.forgotUsername": "Please <logoutLink>log out</logoutLink> of your current FOLIO session to retrieve your username. Once logged out please try to request your username with this link again.",
   "label.forgotUsername": "Forgot username?",
   "label.forgotPassword": "Forgot password?",
   "label.forgotUsernameCallToAction": "Enter your email or phone number",
