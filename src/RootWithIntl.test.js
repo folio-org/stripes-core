@@ -7,6 +7,8 @@ import Stripes from './Stripes';
 
 jest.mock('./components/AuthnLogin', () => () => '<AuthnLogin>');
 jest.mock('./components/Login', () => () => '<Login>');
+jest.mock('./components/ForgotPassword', () => () => '<ForgotPassword>');
+jest.mock('./components/ForgotUserName', () => () => '<ForgotUserName>');
 jest.mock('./components/MainNav', () => () => '<MainNav>');
 jest.mock('./components/MainNav/AppOrderProvider', () => ({ AppOrderProvider: ({ children }) => children }));
 jest.mock('./components/OverlayContainer', () => () => '<OverlayContainer>');
@@ -58,6 +60,46 @@ describe('RootWithIntl', () => {
 
     expect(screen.getByText(/<AuthnLogin>/)).toBeInTheDocument();
     expect(screen.queryByText(/<MainNav>/)).toBeNull();
+  });
+
+  describe('unauthenticated routes', () => {
+    const renderAt = async (path, props = {}) => {
+      const history = createMemoryHistory({ initialEntries: [path] });
+      const stripes = new Stripes({
+        bindings: {},
+        config: {},
+        discovery: { isFinished: false },
+        epics: {},
+        logger: {},
+        okapi: {},
+        plugins: {},
+        store,
+      });
+      await render(<Harness history={history}><RootWithIntl stripes={stripes} history={history} {...props} /></Harness>);
+    };
+
+    it('renders ForgotPassword at /forgot-password', async () => {
+      await renderAt('/forgot-password');
+
+      expect(screen.getByText(/<ForgotPassword>/)).toBeInTheDocument();
+      expect(screen.queryByText(/<ForgotUserName>/)).toBeNull();
+      expect(screen.queryByText(/<AuthnLogin>/)).toBeNull();
+    });
+
+    it('renders ForgotUserName at /forgot-username', async () => {
+      await renderAt('/forgot-username');
+
+      expect(screen.getByText(/<ForgotUserName>/)).toBeInTheDocument();
+      expect(screen.queryByText(/<ForgotPassword>/)).toBeNull();
+      expect(screen.queryByText(/<AuthnLogin>/)).toBeNull();
+    });
+
+    it('does not render forgot routes when authenticated', async () => {
+      await renderAt('/forgot-password', { isAuthenticated: true });
+
+      expect(screen.queryByText(/<ForgotPassword>/)).toBeNull();
+      expect(screen.getByText(/<MainNav>/)).toBeInTheDocument();
+    });
   });
 
   describe('renders MainNav', () => {
