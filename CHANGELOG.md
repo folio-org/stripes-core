@@ -27,6 +27,19 @@
 * Correctly display session-remaining time after refresh. Refs STCOR-1087.
 * Rename `button.new` from "+ New" to "New". Refs STCOR-1093.
 * Supply `rtrIgnore` on forgot-password and forgot-username API requests. Refs STCOR-1099.
+* Codesmell cleanup in ForgotUserName, ForgotPassword. Refs STCOR-993.
+* Given an invalid locale, default to `en-US` and recover. Refs STCOR-1102.
+* Load `en-US` translations as fallback. Refs STCOR-1024.
+* Support notifications plugin in the main navigation. Refs STCOR-1094.
+* Restore path after session timeout. Refs STCOR-1108.
+* Lint. Taste it again for the first time. Thanks, oxlint! Refs STCOR-1103.
+* Finish purging `@bigtest/mirage`. Refs STCOR-1111.
+* Add an asterisk for the Forgot username/password fields. Refs STCOR-1091.
+* `<Pluggable>` renders its fallback children even when the bundle contains no plugins at all. Refs STCOR-1116.
+* Resolve stylelint issues after its upgrade in STCOR-1112. Refs STCOR-1115.
+* Replace the deprecated `@folio/stripes-logger` with `categorical-logger`. Refs STCOR-562.
+* Announce the "email has been sent" status message and spam-folder caution on Forgot username/password pages to screen readers. Refs STCOR-1090.
+* Support `myprofile` as an `actsAs` module-type. Refs STCOR-1114.
 
 ## [11.1.1](https://github.com/folio-org/stripes-core/tree/v11.1.1) (2026-04-20)
 [Full Changelog](https://github.com/folio-org/stripes-core/compare/v11.1.0...v11.1.1)

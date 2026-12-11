@@ -39,7 +39,7 @@ import {
   setCurrency,
   setPlugins,
   setBindings,
-  // setTranslations,
+  setTranslations,
   setAuthError,
   // checkSSO,
   setIsAuthenticated,
@@ -200,6 +200,16 @@ describe('loadTranslations', () => {
     });
   });
 
+  describe('rejects invalid locale settings', () => {
+    const defaultLocale = 'en-US';
+    it('falls back to en-US', async () => {
+      const locale = 'en-US-u-nu-latn-u-nu-latn';
+      await loadTranslations(store, locale, {});
+      expect(store.dispatch).toHaveBeenCalledWith(setLocale(defaultLocale));
+    });
+
+  });
+
   describe('when localforage contains a hostUrl', () => {
     it('fetches using the hostUrl from localforage', async () => {
       const hostUrl = 'http://my-app-here';
@@ -208,6 +218,122 @@ describe('loadTranslations', () => {
       await loadTranslations(store, locale, { cs: 'cs-CZ' });
       expect(global.fetch).toHaveBeenCalledWith(`${hostUrl}/cs-CZ`);
     });
+  });
+
+  describe('fallbacks', () => {
+    beforeEach(() => {
+      mockFetchSuccess();
+    });
+    afterEach(() => {
+      mockFetchCleanUp();
+    });
+
+    it('loads fallback and given locales', async () => {
+      const locale = 'cs-CZ';
+      await loadTranslations(store, locale, { cs: 'cs-CZ' });
+      expect(global.fetch).toHaveBeenNthCalledWith(1, expect.stringMatching('en-US'));
+      expect(global.fetch).toHaveBeenNthCalledWith(2, expect.stringMatching(locale));
+    });
+
+    it('fallback shines through when no other values are present', async () => {
+      const fallbackData = {
+        a: "fallback-a"
+      };
+      const localeData = {
+      };
+      const argvData = {
+      }
+      global.fetch = jest.fn()
+        .mockImplementationOnce(() => (
+          Promise.resolve({
+            ok: true,
+            status: 200,
+            json: () => Promise.resolve(fallbackData),
+            headers: new Map(),
+          })
+        ))
+        .mockImplementationOnce(() => (
+          Promise.resolve({
+            ok: true,
+            status: 200,
+            json: () => Promise.resolve(localeData),
+            headers: new Map(),
+          })
+        ));
+
+      const locale = 'en-US';
+      await loadTranslations(store, locale, argvData);
+      expect(store.dispatch).toHaveBeenCalledWith(setTranslations(expect.objectContaining(fallbackData)));
+    });
+
+
+    it('defaultValues overwrite fallback', async () => {
+      const fallbackData = {
+        a: "fallback-a"
+      };
+      const localeData = {
+      };
+      const argvData = {
+        a: "argv-a"
+      }
+      global.fetch = jest.fn()
+        .mockImplementationOnce(() => (
+          Promise.resolve({
+            ok: true,
+            status: 200,
+            json: () => Promise.resolve(fallbackData),
+            headers: new Map(),
+          })
+        ))
+        .mockImplementationOnce(() => (
+          Promise.resolve({
+            ok: true,
+            status: 200,
+            json: () => Promise.resolve(localeData),
+            headers: new Map(),
+          })
+        ));
+
+
+      const locale = 'en-US';
+      await loadTranslations(store, locale, argvData);
+      expect(store.dispatch).toHaveBeenCalledWith(setTranslations(expect.objectContaining(argvData)));
+    });
+
+    it('locale translations override everything', async () => {
+      const fallbackData = {
+        a: "fallback-a"
+      };
+      const localeData = {
+        a: "locale-a"
+      };
+      const argvData = {
+        a: "argv-a"
+      }
+      global.fetch = jest.fn()
+        .mockImplementationOnce(() => (
+          Promise.resolve({
+            ok: true,
+            status: 200,
+            json: () => Promise.resolve(fallbackData),
+            headers: new Map(),
+          })
+        ))
+        .mockImplementationOnce(() => (
+          Promise.resolve({
+            ok: true,
+            status: 200,
+            json: () => Promise.resolve(localeData),
+            headers: new Map(),
+          })
+        ));
+
+
+      const locale = 'en-US';
+      await loadTranslations(store, locale, argvData);
+      expect(store.dispatch).toHaveBeenCalledWith(setTranslations(expect.objectContaining(localeData)));
+    });
+
   });
 });
 
@@ -959,6 +1085,9 @@ describe('loadResources', () => {
           ok: true,
         }));
       });
+      afterEach(() => {
+        mockFetchCleanUp();
+      });
 
       it('should fetch the tenant and user locale settings from locale API and mod-configuration', async () => {
         await loadResources(store, 'tenant', 'userId');
@@ -986,7 +1115,7 @@ describe('loadResources', () => {
 
         expect(store.dispatch).toHaveBeenCalledWith(setTimezone('UTC'));
         expect(store.dispatch).toHaveBeenCalledWith(setCurrency('USD'));
-        expect(document.documentElement.lang).toBe('en-GB-u-nu-latn');
+        expect(document.documentElement.lang).toBe(new Intl.Locale('en-GB').baseName);
       });
 
       it('should retrieve tenant-locale, user-locale, plugins, and bindings from configurations', async () => {
@@ -1099,7 +1228,7 @@ describe('loadResources', () => {
 describe('getLoginTenant', () => {
   it('uses URL values when present', () => {
     const search = { tenant: 't', client_id: 'c' };
-    Object.defineProperty(window, 'location', { value: { search } });
+    window.location.search = `?${new URLSearchParams(search)}`;
 
     const res = getLoginTenant({}, {});
     expect(res.tenant).toBe(search.tenant);
@@ -1148,7 +1277,7 @@ describe('getLoginTenant', () => {
       it('should take tenant from URL', () => {
         // URL: /reset-password?resetToken=token1&tenant=tenant1
         const search = { tenant: 'tenant1' };
-        Object.defineProperty(window, 'location', { value: { search } });
+        window.location.search = `?${new URLSearchParams(search)}`;
 
         const res = getLoginTenant({}, stripesConfig);
         expect(res.tenant).toBe(search.tenant);
