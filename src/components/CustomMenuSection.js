@@ -43,7 +43,7 @@ const CustomMenuSection = (props) => {
 
   if (isFetching) return null;
 
-  const handlers = data?.filter(i => i.module === namespace && i.id === props.id);
+  const handlers = data?.filter(i => i.module === namespace && i.id === props.id && i.show === true);
   if (handlers?.length) {
     return handlers.map(handler => {
       let text = handler.text;
