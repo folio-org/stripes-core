@@ -23,7 +23,7 @@ export const useCustomMenuData = () => {
 
   const { isFetching, data, error } = useQuery(
     ['@stripes/core', SCOPE, KEY],
-    () => getTenantPreference({ scope: SCOPE, key: KEY }).then(value => value.data),
+    () => getTenantPreference({ scope: SCOPE, key: KEY }).then(value => value?.data),
   );
 
   return {
@@ -43,8 +43,8 @@ const CustomMenuSection = (props) => {
 
   if (isFetching) return null;
 
-  const handlers = data.filter(i => i.module === namespace && i.id === props.id);
-  if (handlers.length) {
+  const handlers = data?.filter(i => i.module === namespace && i.id === props.id);
+  if (handlers?.length) {
     return handlers.map(handler => {
       let text = handler.text;
       try {
