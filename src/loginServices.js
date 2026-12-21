@@ -212,9 +212,9 @@ export const tenantLocaleConfig = {
 };
 
 // settings values for storing tenant's custom menu links
-export const tenantCustomMenuSectionConfig = {
+export const tenantCustomLinksSectionConfig = {
   SCOPE: settings.SCOPE,
-  KEY: 'tenantCustomMenuSection',
+  KEY: 'tenantCustomLinksSection',
 };
 
 export function getHeaders(tenant, token) {

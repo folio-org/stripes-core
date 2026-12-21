@@ -285,7 +285,7 @@ class Root extends Component {
       stripesHub,
       // register custom links up front: they must be available on every route,
       // including /settings, which does not render AppRoutes.
-      customLinks: (this.props.modules.app || []).flatMap(m => (m.customMenus || []).map(i => ({ module: m.module, id: i.id }))),
+      customLinks: (this.props.modules.app || []).flatMap(m => (m.customMenus || []).map(i => ({ module: m.module, id: i.id, shape: i.shape }))),
     });
 
     return (
