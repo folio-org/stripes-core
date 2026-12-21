@@ -39,6 +39,7 @@ export {
   LastVisitedContext,
   withLastVisited,
 } from './src/components';
+export { default as CustomLinksSection, useCustomLinks } from './src/components/CustomLinksSection';
 
 /* Queries */
 export { useChunkedCQLFetch, useChunkedIdTransformFetch } from './src/queries';
@@ -57,6 +58,7 @@ export { supportedNumberingSystems } from './src/loginServices';
 export { userLocaleConfig } from './src/loginServices';
 export { userOwnLocaleConfig } from './src/loginServices';
 export { tenantLocaleConfig } from './src/loginServices';
+export { tenantCustomLinksSectionConfig } from './src/loginServices';
 export { getFullLocale } from './src/loginServices';
 export * from './src/consortiaServices';
 export { default as queryLimit } from './src/queryLimit';
