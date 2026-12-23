@@ -10,6 +10,7 @@ import { SkipLink } from './components';
 import { useAppOrderContext } from './AppOrderProvider';
 import { useStripes } from '../../StripesContext';
 import { MainNavButtons } from './MainNavButtons';
+import PluginButtons from './PluginButtons';
 
 const MainNav = () => {
   const {
@@ -36,6 +37,7 @@ const MainNav = () => {
         <NavDivider md="hide" />
         <MainNavButtons />
         <NavDivider md="hide" />
+        <PluginButtons />
         <ProfileDropdown stripes={stripes} />
       </nav>
     </header>

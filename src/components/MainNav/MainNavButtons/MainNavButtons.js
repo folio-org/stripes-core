@@ -2,11 +2,10 @@ import { useIntl } from 'react-intl';
 
 import { Icon } from '@folio/stripes-components';
 
-import Pluggable from '../../../Pluggable';
 import { useStripes } from '../../../StripesContext';
 import NavButton from '../NavButton';
 
-import css from './MainNavButtons.css';
+import css from '../MainNav.css';
 
 export const MainNavButtons = () => {
   const intl = useIntl();
@@ -16,8 +15,6 @@ export const MainNavButtons = () => {
 
   return (
     <div className={css.mainNavButtons}>
-      <Pluggable type="notifications" />
-
       <NavButton
         aria-label={intl.formatMessage({ id: 'stripes-core.help' })}
         data-test-item-help-button
