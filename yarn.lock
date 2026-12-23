@@ -1922,7 +1922,7 @@
 
 "@folio/stripes-cli@folio-org/stripes-cli#karma-to-playwright":
   version "6.0.0"
-  resolved "https://codeload.github.com/folio-org/stripes-cli/tar.gz/9137b856c08ca017d8ff9797a4590bc1fdfeb2a9"
+  resolved "https://codeload.github.com/folio-org/stripes-cli/tar.gz/0446ca428a4a40223413e648e16e47d0b4a6d430"
   dependencies:
     "@folio/stripes-webpack" "^8.0.0"
     "@formatjs/cli" "^6.1.3"
