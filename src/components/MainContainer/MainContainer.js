@@ -30,7 +30,7 @@ function MainContainer(props) {
 
   useLayoutEffect(() => {
     if (!isLoading) {
-      document.documentElement.setAttribute('data-color-scheme', getColorScheme(preferences));
+      document.documentElement.dataset.colorScheme = getColorScheme(preferences);
     }
   }, [preferences, isLoading]);
 
