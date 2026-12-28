@@ -1,14 +1,15 @@
 import { render, screen } from '@folio/jest-config-stripes/testing-library/react';
 
 import MainContainer, { getColorScheme } from './MainContainer';
-import { useUserPreferences } from '../../hooks';
+import useUserPreferences from '../../hooks/useUserPreferences';
 
 jest.mock('../LastVisited', () => ({
   withLastVisited: Component => Component,
 }));
 
-jest.mock('../../hooks', () => ({
-  useUserPreferences: jest.fn(),
+jest.mock('../../hooks/useUserPreferences', () => ({
+  __esModule: true,
+  default: jest.fn(),
 }));
 
 const mockMatchMedia = (prefersDark) => {

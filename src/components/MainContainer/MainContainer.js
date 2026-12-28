@@ -4,7 +4,8 @@ import PropTypes from 'prop-types';
 import { Loading } from '@folio/stripes-components';
 
 import { COLOR_SCHEME_KEY, settings } from '../../constants';
-import { useUserPreferences } from '../../hooks';
+// import directly, not from '../../hooks': that index loads components, which would be a circular import
+import useUserPreferences from '../../hooks/useUserPreferences';
 import { withLastVisited } from '../LastVisited';
 
 import css from './MainContainer.css';
