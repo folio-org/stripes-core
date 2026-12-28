@@ -50,8 +50,10 @@ export { useUserTenantPermissions } from './src/hooks';
 export { useModuleInfo } from './src/hooks';
 export { usePreferences } from './src/hooks';
 export { useTenantPreferences } from './src/hooks';
+export { USER_PREFERENCES_QUERY_KEY } from './src/hooks';
 
 /* misc */
+export { COLOR_SCHEME_KEY, settings as preferencesSettings } from './src/constants';
 export { supportedLocales } from './src/loginServices';
 export { supportedNumberingSystems } from './src/loginServices';
 export { userLocaleConfig } from './src/loginServices';

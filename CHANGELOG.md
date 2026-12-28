@@ -41,6 +41,7 @@
 * Announce the "email has been sent" status message and spam-folder caution on Forgot username/password pages to screen readers. Refs STCOR-1090.
 * Support `myprofile` as an `actsAs` module-type. Refs STCOR-1114.
 * Swap help, notifications button in navbar. Refs STCOR-1121.
+* Retrieve a user's preferences on startup and set the `data-color-scheme` attribute on `<html>` from their `color-scheme` preference (`light`, `dark`, or `os`), defaulting to light. Export `COLOR_SCHEME_KEY`, `preferencesSettings`, and `USER_PREFERENCES_QUERY_KEY`. Refs STCOR-1123, STCOR-1124.
 
 ## [11.1.1](https://github.com/folio-org/stripes-core/tree/v11.1.1) (2026-04-20)
 [Full Changelog](https://github.com/folio-org/stripes-core/compare/v11.1.0...v11.1.1)
