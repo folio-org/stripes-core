@@ -6,7 +6,7 @@ import { useStripes } from '../StripesContext';
 export const USER_PREFERENCES_QUERY_KEY = ['stripes-core', 'userPreferences'];
 
 // fetch all of a user's preferences in a given scope
-export default ({ scope, userId: providedUserId }) => {
+const useUserPreferences = ({ scope, userId: providedUserId }) => {
   const { user } = useStripes();
   const ky = useOkapiKy();
 
@@ -23,3 +23,5 @@ export default ({ scope, userId: providedUserId }) => {
 
   return { preferences: data, isLoading };
 };
+
+export default useUserPreferences;
