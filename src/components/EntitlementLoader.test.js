@@ -4,7 +4,7 @@ import { okapi } from 'stripes-config';
 import { getInstance } from '@module-federation/runtime';
 import EntitlementLoader, { preloadModules, loadModuleAssets } from './EntitlementLoader';
 import { StripesContext } from '../StripesContext';
-import { ModulesContext, useModules, modulesInitialState as mockModuleInitialState } from '../ModulesContext';
+import { ModulesContext, useModules, useModulesLoading, modulesInitialState as mockModuleInitialState } from '../ModulesContext';
 import { loadEntitlement } from './loadEntitlement';
 import { useCallout } from '../CalloutContext';
 import { logRemoteDependencyViolations } from './remoteDependencyValidation';
@@ -316,6 +316,40 @@ describe('EntitlementLoader', () => {
       await waitFor(() => {
         expect(screen.getByText('Test Content')).toBeInTheDocument();
       });
+    });
+  });
+
+  describe('loading flag', () => {
+    const LoadingProbe = () => <div>{useModulesLoading() ? 'loading' : 'loaded'}</div>;
+    const renderProbe = (testStripes) => render(
+      <StripesContext.Provider value={testStripes}>
+        <EntitlementLoader><LoadingProbe /></EntitlementLoader>
+      </StripesContext.Provider>
+    );
+
+    beforeEach(() => {
+      global.fetch = jest.fn().mockResolvedValue({ ok: true, json: jest.fn().mockResolvedValue(translations) });
+    });
+
+    it('is loading until the registry modules are loaded', async () => {
+      renderProbe({ ...mockStripes, okapi: { discoveryUrl: 'http://localhost:8000/entitlement' } });
+
+      expect(screen.getByText('loading')).toBeInTheDocument();
+      await waitFor(() => expect(screen.getByText('loaded')).toBeInTheDocument());
+    });
+
+    it('stops loading if the registry cannot be fetched', async () => {
+      loadEntitlement.mockReset();
+      loadEntitlement.mockRejectedValueOnce(new Error('Network error'));
+      renderProbe({ ...mockStripes, okapi: { discoveryUrl: 'http://localhost:8000/entitlement' } });
+
+      await waitFor(() => expect(screen.getByText('loaded')).toBeInTheDocument());
+    });
+
+    it('is never loading without a discoveryUrl', () => {
+      renderProbe({ ...mockStripes, okapi: {} });
+
+      expect(screen.getByText('loaded')).toBeInTheDocument();
     });
   });
 

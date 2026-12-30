@@ -1,72 +1,48 @@
-import React from 'react';
+import { useMemo } from 'react';
 import PropTypes from 'prop-types';
-import { injectIntl } from 'react-intl';
+import { useIntl } from 'react-intl';
 
-import { withStripes } from '../../StripesContext';
-import { getModules } from '../../entitlementService';
 import {
   ModulesContext,
   modulesInitialState,
 } from '../../ModulesContext';
 
-class ModuleTranslator extends React.Component {
-  static propTypes = {
-    children: PropTypes.node,
-    intl: PropTypes.object,
-    stripes: PropTypes.object,
-  }
+/**
+ * iterate over modulesInitialState and translate the modules names.
+ * The keys in modulesInitialState are the different actsAs types. The outer
+ * map iterates over those keys, plucking the corresponing values out of the
+ * module data passed in as a prop. The inner map passes
+ * each package in that list of types through `translateModule()`, adding the
+ * `displayName` key to its translations.
+ */
+const translateModules = (originalModules, formatMessage) => {
+  const translateModule = (module) => ({
+    ...module,
+    displayName: module.displayName ? formatMessage({ id: module.displayName }) : undefined,
+  });
 
-  constructor(props) {
-    super(props);
+  return Object.fromEntries(
+    Object.keys(modulesInitialState).map(k => [k, (originalModules[k] || []).map(translateModule)])
+  );
+};
 
-    this.state = {
-      modules: modulesInitialState,
-    };
-  }
+// modules are loaded by <App>, above the IntlProvider, so they arrive
+// untranslated; translating here, synchronously, means the first render
+// already has real modules instead of an empty context.
+const ModuleTranslator = ({ children, modules }) => {
+  const { formatMessage } = useIntl();
+  const translated = useMemo(() => translateModules(modules, formatMessage), [modules, formatMessage]);
 
-  componentDidMount() {
-    const { stripes } = this.props;
-    getModules(stripes.config).then(moduleData => {
-      const modules = this.translateModules(moduleData);
-      // state is set after awaiting the fetched modules, not synchronously on mount
-      // eslint-disable-next-line react/no-did-mount-set-state
-      this.setState({ modules });
-    })
-    .catch(error => {
-      console.error('Failed to load modules:', error); // eslint-disable-line no-console
-    });
-  }
+  return (
+    <ModulesContext.Provider value={translated}>
+      {children}
+    </ModulesContext.Provider>
+  );
+};
 
-  /**
-   * iterate over modulesInitialState and translate the modules names. 
-   * The keys in modulesInitialState are the different actsAs types. The outer
-   * map iterates over those keys, plucking the corresponing values out of the
-   * newly-loaded module data after cDM runs getModules(). The inner map passes
-   * each package in that list of types through `translateModule()`, adding the
-   * `displayName` key to its translations.
-   */
-  translateModules = (originalModules) => {
-    return Object.fromEntries(
-      Object.keys(modulesInitialState).map(k => [k, (originalModules[k] || []).map(this.translateModule)])
-    );
-  }
+ModuleTranslator.propTypes = {
+  children: PropTypes.node,
+  modules: PropTypes.object,
+};
 
-  translateModule = (module) => {
-    const { formatMessage } = this.props.intl;
-
-    return {
-      ...module,
-      displayName: module.displayName ? formatMessage({ id: module.displayName }) : undefined,
-    };
-  }
-
-  render() {
-    return (
-      <ModulesContext.Provider value={this.state.modules}>
-        { this.props.children }
-      </ModulesContext.Provider>
-    );
-  }
-}
-
-export default withStripes(injectIntl(ModuleTranslator));
+export default ModuleTranslator;

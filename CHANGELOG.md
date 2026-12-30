@@ -41,6 +41,7 @@
 * Announce the "email has been sent" status message and spam-folder caution on Forgot username/password pages to screen readers. Refs STCOR-1090.
 * Support `myprofile` as an `actsAs` module-type. Refs STCOR-1114.
 * Swap help, notifications button in navbar. Refs STCOR-1121.
+* Show a loading spinner instead of a 404 while modules are still loading. Pass `modules` to `<ModuleTranslator>` instead of fetching them a second time. Refs STCOR-1117.
 
 ## [11.1.1](https://github.com/folio-org/stripes-core/tree/v11.1.1) (2026-04-20)
 [Full Changelog](https://github.com/folio-org/stripes-core/compare/v11.1.0...v11.1.1)

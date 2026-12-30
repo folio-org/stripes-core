@@ -1,7 +1,10 @@
 import { useLocation } from 'react-router';
+import { useContext } from 'react';
 import PropTypes from 'prop-types';
 
-import { ModulesContext } from './ModulesContext';
+import { LoadingView } from '@folio/stripes-components';
+
+import { ModulesContext, ModulesLoadingContext } from './ModulesContext';
 
 import { packageName } from './constants';
 import {
@@ -23,6 +26,12 @@ const propTypes = {
 
 function ModuleRoutes({ stripes }) {
   const location = useLocation();
+  const isLoading = useContext(ModulesLoadingContext);
+
+  // modules are still arriving; a route matching none of them is not yet a 404.
+  if (isLoading) {
+    return <LoadingView />;
+  }
 
   return (
     <ModulesContext.Consumer>

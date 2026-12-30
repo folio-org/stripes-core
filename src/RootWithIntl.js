@@ -52,6 +52,7 @@ const RootWithIntl = ({
   handleRotation,
   history = {},
   isAuthenticated = false,
+  modules,
   queryClient,
   sessionTimeoutTimer,
   sessionTimeoutWarningTimer,
@@ -86,7 +87,7 @@ const RootWithIntl = ({
   return (
     <StripesContext.Provider value={connectedStripes}>
       <CalloutProvider value={callout}>
-        <ModuleTranslator>
+        <ModuleTranslator modules={modules}>
           <EntitlementLoader>
             <TitleManager>
               <HotKeys
@@ -223,6 +224,7 @@ RootWithIntl.propTypes = {
   handleRotation: PropTypes.func.isRequired,
   isAuthenticated: PropTypes.bool,
   history: PropTypes.shape({}),
+  modules: PropTypes.object.isRequired,
   queryClient: PropTypes.object.isRequired,
   sessionTimeoutTimer: PropTypes.shape({
     clear: PropTypes.func.isRequired,
