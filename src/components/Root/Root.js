@@ -303,6 +303,7 @@ class Root extends Component {
               >
                 <RootWithIntl
                   stripes={stripes}
+                  modules={this.props.modules}
                   token={token}
                   isAuthenticated={isAuthenticated}
                   disableAuth={disableAuth}

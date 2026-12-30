@@ -6,12 +6,6 @@ import { createMemoryHistory } from 'history';
 import Harness from '../../../test/jest/helpers/harness';
 import ModuleTranslator from './ModuleTranslator';
 import { ModulesContext } from '../../ModulesContext';
-import { getModules } from '../../entitlementService';
-
-jest.mock('../../entitlementService', () => ({
-  getModules: jest.fn(),
-}));
-
 const stripes = {
   config: {},
   hasPerm: jest.fn(),
@@ -26,11 +20,12 @@ const defaultMessages = {
   'handler.label': 'Handler Label',
 };
 const renderWithIntl = ({
+  modules,
   ui,
   messages = defaultMessages,
 } = {}) => render(
   <Harness history={history} stripes={stripes}>
-    <ModuleTranslator>
+    <ModuleTranslator modules={modules}>
       <ModulesContext.Consumer>
         {({ app, plugin, settings, handler }) => (
           <IntlProvider
@@ -53,19 +48,15 @@ const renderWithIntl = ({
 );
 
 describe('ModuleTranslator', () => {
-  beforeEach(() => {
-    jest.clearAllMocks();
-  });
-
   it('assigns displayName from formatMessage call', async () => {
-    getModules.mockResolvedValueOnce({
-      app: [{ id: 'a1', displayName: 'app.label' }],
-      plugin: [{ id: 'p1', displayName: 'plugin.label' }],
-      settings: [{ id: 's1', displayName: 'settings.label' }],
-      handler: [{ id: 'h1', displayName: 'handler.label' }],
+    const { getByTestId } = renderWithIntl({
+      modules: {
+        app: [{ id: 'a1', displayName: 'app.label' }],
+        plugin: [{ id: 'p1', displayName: 'plugin.label' }],
+        settings: [{ id: 's1', displayName: 'settings.label' }],
+        handler: [{ id: 'h1', displayName: 'handler.label' }],
+      },
     });
-
-    const { getByTestId } = renderWithIntl();
 
     await waitFor(() => {
       expect(getByTestId('app-name').textContent).toBe('app.label');
@@ -76,9 +67,7 @@ describe('ModuleTranslator', () => {
   });
 
   it('leaves displayName undefined when original module has no displayName field', async () => {
-    getModules.mockResolvedValueOnce({ app: [{ id: 'a1' }] });
-
-    const { getByTestId } = renderWithIntl();
+    const { getByTestId } = renderWithIntl({ modules: { app: [{ id: 'a1' }] } });
 
     await waitFor(() => {
       expect(getByTestId('app-name').textContent).toBe('');

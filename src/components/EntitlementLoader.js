@@ -4,7 +4,7 @@ import { getInstance } from '@module-federation/runtime';
 import { FormattedMessage } from 'react-intl';
 import { useStripes } from '../StripesContext';
 import { useCallout } from '../CalloutContext';
-import { ModulesContext, useModules, modulesInitialState } from '../ModulesContext';
+import { ModulesContext, ModulesLoadingContext, useModules, modulesInitialState } from '../ModulesContext';
 import { loadEntitlement } from './loadEntitlement';
 import { logRemoteDependencyViolations } from './remoteDependencyValidation';
 
@@ -193,6 +193,8 @@ const EntitlementLoader = ({ children }) => {
   const configModules = useModules();
   const callout = useCallout();
   const [remoteModules, setRemoteModules] = useState(modulesInitialState);
+  // only loading if there is a registry to load from
+  const [isLoading, setIsLoading] = useState(!!stripes.okapi?.discoveryUrl);
 
   // fetching data in useEffect onMount using an AbortController. The cleanup function will abort the first call if the component is unmounted
   // or useEffect re-fires as a result of strict mode.
@@ -212,6 +214,7 @@ const EntitlementLoader = ({ children }) => {
           // log the error and bail: if there are no remotes, we
           // certainly cannot map over them in loadAllModuleAssets
           handleRemoteModuleError(stripes, `Error fetching entitlement registry from ${okapi.discoveryUrl}: ${e}`);
+          if (!signal.aborted) setIsLoading(false);
           return;
         }
 
@@ -261,6 +264,7 @@ const EntitlementLoader = ({ children }) => {
           }
 
           setRemoteModules(cachedModules);
+          setIsLoading(false);
         }
       };
 
@@ -280,9 +284,11 @@ const EntitlementLoader = ({ children }) => {
   }, [configModules, remoteModules]);
 
   return (
-    <ModulesContext.Provider value={combinedModules}>
-      {children}
-    </ModulesContext.Provider>
+    <ModulesLoadingContext.Provider value={isLoading}>
+      <ModulesContext.Provider value={combinedModules}>
+        {children}
+      </ModulesContext.Provider>
+    </ModulesLoadingContext.Provider>
   );
 };
 
